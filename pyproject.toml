@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-expense-tracker"
+version = "1.0.0"
+description = "Clean Architecture personal expense tracker"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "ruff==0.11.2", "import-linter==2.1"]
+
+[project.scripts]
+expense-tracker = "expense_tracker.infrastructure.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.importlinter]
+root_package = "expense_tracker"
+
+[[tool.importlinter.contracts]]
+name = "Core does not depend on outer layers"
+type = "forbidden"
+source_modules = ["expense_tracker.domain", "expense_tracker.application"]
+forbidden_modules = ["expense_tracker.adapters", "expense_tracker.infrastructure"]
